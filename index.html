@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Offer手账" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Offer手账 · 求职投递与笔面试助手</title>
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">Offer手账</h1>
+        <p class="app-subtitle" id="headerSubtitle">稳住节奏，Offer 在路上</p>
+      </div>
+      <button class="icon-btn" id="openAddJobBtn" title="新增投递" aria-label="新增投递">＋</button>
+    </header>
+
+    <main class="app-main">
+      <!-- TAB 1: PIPELINE -->
+      <section class="tab-view active" id="view-pipeline">
+        <div class="kpi-banner">
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <strong id="kpiTotal">0</strong>
+              <span>总投递</span>
+            </div>
+            <div class="kpi-item">
+              <strong id="kpiTest">0</strong>
+              <span>待笔试</span>
+            </div>
+            <div class="kpi-item">
+              <strong id="kpiInterview">0</strong>
+              <span>面试中</span>
+            </div>
+            <div class="kpi-item accent">
+              <strong id="kpiOffer">0</strong>
+              <span>Offer</span>
+            </div>
+          </div>
+          <div class="kpi-bar-row">
+            <span id="kpiInterviewRate">进面率 0%</span>
+            <button class="banner-cta" id="bannerAddBtn">＋ 记一条投递</button>
+          </div>
+        </div>
+
+        <!-- Track filter pills -->
+        <div class="filter-scroll" id="trackFilterPills">
+          <button class="pill active" data-track="all">全部方向</button>
+          <button class="pill" data-track="finance">💰 财务管理</button>
+          <button class="pill" data-track="gov">🏛️ 政府咨询</button>
+          <button class="pill" data-track="ops">📊 经营/职能</button>
+          <button class="pill" data-track="sales">🤝 To-B销售</button>
+          <button class="pill" data-track="other">📌 其他</button>
+        </div>
+
+        <!-- Stage filter pills -->
+        <div class="filter-scroll compact" id="stageFilterPills">
+          <button class="mini-pill active" data-stage="all">全部进度</button>
+          <button class="mini-pill" data-stage="applied">已投递</button>
+          <button class="mini-pill" data-stage="test">线上笔试</button>
+          <button class="mini-pill" data-stage="interview">一面/群面</button>
+          <button class="mini-pill" data-stage="final">终面</button>
+          <button class="mini-pill" data-stage="offer">已拿Offer</button>
+          <button class="mini-pill" data-stage="closed">已结束</button>
+        </div>
+
+        <div id="jobList" class="job-list"></div>
+      </section>
+
+      <!-- TAB 2: INTERVIEW & GROUP PREP -->
+      <section class="tab-view" id="view-prep">
+        <div class="card">
+          <div class="card-head">
+            <h3>🎙️ 面试 STAR 故事与群面武器库</h3>
+            <button class="small-btn" id="openAddNoteBtn">＋ 新增卡片</button>
+          </div>
+          <div class="filter-scroll compact" id="prepFilterPills">
+            <button class="mini-pill active" data-prep="all">全部</button>
+            <button class="mini-pill" data-prep="finance">财务/咨询/职能</button>
+            <button class="mini-pill" data-prep="sales">To-B销售</button>
+            <button class="mini-pill" data-prep="group">群面框架</button>
+            <button class="mini-pill" data-prep="star">我的STAR故事</button>
+          </div>
+          <div id="prepList" class="prep-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ONLINE TEST QUIZ -->
+      <section class="tab-view" id="view-quiz">
+        <div class="card">
+          <div class="card-head">
+            <h3>⚡ 行测资料分析 · 速算特训</h3>
+            <span class="badge-blue" id="quizScoreBadge">今日正确 0/0</span>
+          </div>
+          <p class="muted-desc">专为财政/经济背景打造的截位直除与分数换算速练，练熟后笔试资料分析稳拿高分。</p>
+          <div class="quiz-box" id="quizBox">
+            <div class="quiz-meta">
+              <span id="quizTypeTag" class="tag">基期/增长率</span>
+              <span id="quizTimer" class="timer">00:00</span>
+            </div>
+            <div class="quiz-question" id="quizQuestion">点击下方开始生成题目</div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-explain hidden" id="quizExplain"></div>
+            <button class="primary-btn full" id="nextQuizBtn">⚡ 下一题</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>🧠 线上笔试高频速查表</h3>
+          </div>
+          <div class="cheat-tabs" id="cheatTabs">
+            <button class="mini-pill active" data-cheat="fractions">分数换算表</button>
+            <button class="mini-pill" data-cheat="figure">图推5步口诀</button>
+            <button class="mini-pill" data-cheat="personality">性格测试人岗画像</button>
+          </div>
+          <div id="cheatContent" class="cheat-content"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: STATS & BACKUP -->
+      <section class="tab-view" id="view-backup">
+        <div class="card">
+          <div class="card-head">
+            <h3>📈 各方向投递转化</h3>
+          </div>
+          <div id="trackStatsList" class="stats-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>💾 数据隐私与备份</h3>
+          </div>
+          <p class="muted-desc">所有投递记录和面试复盘仅保存在本机浏览器中，不会上传到任何服务器。</p>
+          <div class="action-grid">
+            <button class="outline-btn" id="exportJsonBtn">📦 导出 JSON 备份</button>
+            <button class="outline-btn" id="importJsonBtn">📥 导入 JSON 恢复</button>
+            <button class="outline-btn" id="exportCsvBtn">📊 导出 Excel (CSV)</button>
+            <button class="outline-btn" id="loadSampleBtn">✨ 载入示例数据</button>
+          </div>
+          <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="pipeline">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">投递看板</span>
+      </button>
+      <button class="nav-item" data-tab="prep">
+        <span class="nav-icon">🎙️</span>
+        <span class="nav-text">面试群面</span>
+      </button>
+      <button class="nav-item" data-tab="quiz">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-text">笔试速练</span>
+      </button>
+      <button class="nav-item" data-tab="backup">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">复盘备份</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: ADD / EDIT JOB -->
+  <div class="modal-mask hidden" id="jobModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="jobModalTitle">新增投递记录</h3>
+        <button class="close-btn" id="closeJobModal">✕</button>
+      </div>
+      <form id="jobForm" class="form-stack">
+        <input type="hidden" id="jobId" />
+        <div class="field-row">
+          <label>公司名称 *
+            <input type="text" id="jobCompany" placeholder="如：某头部咨询 / 某国企 / 字节" required />
+          </label>
+          <label>岗位名称 *
+            <input type="text" id="jobRole" placeholder="如：财务管培生 / To-B客户经理" required />
+          </label>
+        </div>
+        <div class="field-row">
+          <label>求职方向
+            <select id="jobTrack">
+              <option value="finance">💰 财务管理</option>
+              <option value="gov">🏛️ 政府咨询</option>
+              <option value="ops">📊 经营/职能</option>
+              <option value="sales">🤝 To-B销售</option>
+              <option value="other">📌 其他</option>
+            </select>
+          </label>
+          <label>当前阶段
+            <select id="jobStage">
+              <option value="applied">已投递</option>
+              <option value="test">线上笔试</option>
+              <option value="interview">一面/群面</option>
+              <option value="final">终面</option>
+              <option value="offer">已拿Offer</option>
+              <option value="closed">已结束/复盘</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>投递简历版本
+            <select id="jobResumeVer">
+              <option value="职能/财务/咨询版">职能/财务/咨询版</option>
+              <option value="To-B销售/营销版">To-B销售/营销版</option>
+              <option value="通用版">通用版</option>
+            </select>
+          </label>
+          <label>下次笔/面试日期
+            <input type="date" id="jobNextDate" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label>城市 / 薪资预期
+            <input type="text" id="jobLocation" placeholder="如：广州 · 10-12K" />
+          </label>
+          <label>投递渠道
+            <input type="text" id="jobChannel" placeholder="如：官网 / Boss / 内推" />
+          </label>
+        </div>
+        <label>JD 要点 & 笔面试复盘笔记
+          <textarea id="jobNotes" rows="3" placeholder="记录岗位核心要求、笔试题型、面试官问了什么、下次如何改进..."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="danger-btn hidden" id="deleteJobBtn">删除</button>
+          <button type="submit" class="primary-btn flex-1">保存记录</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD PREP CARD -->
+  <div class="modal-mask hidden" id="prepModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>新增面试 / STAR 故事卡</h3>
+        <button class="close-btn" id="closePrepModal">✕</button>
+      </div>
+      <form id="prepForm" class="form-stack">
+        <label>分类
+          <select id="prepCat">
+            <option value="star">我的STAR故事</option>
+            <option value="finance">财务/咨询/职能</option>
+            <option value="sales">To-B销售</option>
+            <option value="group">群面框架</option>
+          </select>
+        </label>
+        <label>问题 / 卡片标题 *
+          <input type="text" id="prepTitle" placeholder="如：用Stata完成XX财政数据分析的STAR故事" required />
+        </label>
+        <label>回答要点（S背景 / T任务 / A行动 / R量化结果）*
+          <textarea id="prepBody" rows="5" placeholder="S：...\nT：...\nA：...\nR：..." required></textarea>
+        </label>
+        <button type="submit" class="primary-btn full">保存卡片</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
